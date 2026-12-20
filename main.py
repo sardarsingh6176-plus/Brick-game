@@ -19,6 +19,7 @@ def main():
         events = pygame.event.get()
         paddle.update(dt)
         ball.update(dt)
+        ball.bounce_off_paddle(paddle)
         for event in events:
             if event.type == pygame.QUIT:
                 running = False

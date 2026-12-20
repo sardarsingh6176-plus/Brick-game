@@ -58,3 +58,17 @@ class Ball:
 
     def draw(self, screen):
         pygame.draw.circle(screen, self.color, (int(self.x), int(self.y)) , self.radius)
+
+    def get_rect(self):
+        left = int(self.x - self.radius)
+        top = int(self.y - self.radius)
+        width = 2 * self.radius
+        height = 2 * self.radius
+        return pygame.Rect(left, top, width, height)
+
+    def bounce_off_paddle(self, paddle):
+        if self.vy > 0 and self.get_rect().colliderect(paddle.rect):
+            self.y = paddle.rect.top - self.radius
+            self.vy = -abs(self.vy)
+            offset = (self.x - paddle.rect.centerx) / (paddle.rect.width / 2)
+            self.vx = offset * settings.BALL_SPEED
