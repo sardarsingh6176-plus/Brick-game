@@ -2,6 +2,8 @@ import pygame
 import settings
 from entities import Paddle
 from entities import Ball
+from levels import create_bricks 
+
 
 def main():
     pygame.init()
@@ -10,16 +12,24 @@ def main():
     clock = pygame.time.Clock()
     paddle = Paddle()
     ball = Ball()
-
+    bricks = create_bricks()
+    score = 0
 
     running = True
-
+    
     while running:
         dt = clock.tick(settings.FPS)/1000
         events = pygame.event.get()
         paddle.update(dt)
         ball.update(dt)
         ball.bounce_off_paddle(paddle)
+        ball_rect = ball.get_rect()
+        for brick in bricks[:]:
+            if ball_rect.colliderect(brick.rect):
+                ball.vy = -ball.vy
+                bricks.remove(brick)
+                score += 10
+                break
         for event in events:
             if event.type == pygame.QUIT:
                 running = False
@@ -28,9 +38,14 @@ def main():
         screen.fill(settings.WINDOW_COLOR)
         ball.draw(screen)
         paddle.draw(screen)
+        for brick in bricks:
+            brick.draw(screen)
         pygame.display.flip()
     pygame.quit()
 
 
 if __name__ == "__main__":
     main()
+
+    
+    

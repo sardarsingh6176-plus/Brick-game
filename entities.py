@@ -37,7 +37,7 @@ class Ball:
 
     def reset(self):
         self.x = settings.WINDOW_WIDTH / 2
-        self.y = settings.WINDOW_HEIGHT
+        self.y = settings.WINDOW_HEIGHT /2
         self.vx = settings.BALL_SPEED
         self.vy = -settings.BALL_SPEED
 
@@ -72,3 +72,14 @@ class Ball:
             self.vy = -abs(self.vy)
             offset = (self.x - paddle.rect.centerx) / (paddle.rect.width / 2)
             self.vx = offset * settings.BALL_SPEED
+           
+        
+
+
+
+class Brick:
+    def __init__ (self, x, y, color):
+        self.color = color
+        self.rect = pygame.Rect(x, y, settings.BRICK_WIDTH , settings.BRICK_HEIGHT)
+    def draw(self, screen):
+        pygame.draw.rect(screen, self.color, self.rect)
