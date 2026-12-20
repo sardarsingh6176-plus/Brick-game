@@ -1,6 +1,7 @@
 import pygame
 import settings
 from entities import Paddle
+from entities import Ball
 
 def main():
     pygame.init()
@@ -8,6 +9,7 @@ def main():
     pygame.display.set_caption(settings.WINDOW_TITLE)
     clock = pygame.time.Clock()
     paddle = Paddle()
+    ball = Ball()
 
 
     running = True
@@ -15,14 +17,15 @@ def main():
     while running:
         dt = clock.tick(settings.FPS)/1000
         events = pygame.event.get()
-
+        paddle.update(dt)
+        ball.update(dt)
         for event in events:
-            paddle.update(dt)
             if event.type == pygame.QUIT:
                 running = False
             elif event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
                 running = False
         screen.fill(settings.WINDOW_COLOR)
+        ball.draw(screen)
         paddle.draw(screen)
         pygame.display.flip()
     pygame.quit()

@@ -17,7 +17,7 @@ class Paddle:
             self.x -= self.speed * dt
         elif keys[pygame.K_RIGHT] or keys[pygame.K_d]:
             self.x += self.speed * dt
-        self.rect.x = int(self.x)
+        self.rect.x = (self.x)
         if self.rect.left < 0:
             self.rect.left = 0
             self.x = float(self.rect.x)
@@ -27,3 +27,34 @@ class Paddle:
 
     def draw(self, screen):
         pygame.draw.rect(screen, self.color, self.rect)
+
+
+class Ball:
+    def __init__(self):
+        self.radius = settings.BALL_RADIUS
+        self.color = settings.BALL_COLOR
+        self.reset()
+
+    def reset(self):
+        self.x = settings.WINDOW_WIDTH / 2
+        self.y = settings.WINDOW_HEIGHT
+        self.vx = settings.BALL_SPEED
+        self.vy = -settings.BALL_SPEED
+
+    def update(self, dt):
+        self.x += self.vx * dt
+        self.y += self.vy * dt
+        if self.x - self.radius <= 0:
+            self.x = self.radius
+            self.vx = - self.vx
+        elif self.x + self.radius >= settings.WINDOW_WIDTH:
+            self.x = settings.WINDOW_WIDTH - self.radius
+            self.vx = -self.vx
+        if self.y - self.radius <= 0:
+            self.y = self.radius
+            self.vy = -self.vy
+        if self.y - self.radius > settings.WINDOW_HEIGHT:
+            self.reset()
+
+    def draw(self, screen):
+        pygame.draw.circle(screen, self.color, (int(self.x), int(self.y)) , self.radius)
