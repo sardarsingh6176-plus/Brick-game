@@ -1,3 +1,5 @@
+import asyncio
+
 import pygame
 import settings
 from entities import Paddle
@@ -5,7 +7,7 @@ from entities import Ball
 from levels import create_bricks 
 
 
-def main():
+async def main():
     pygame.init()
     screen = pygame.display.set_mode((settings.WINDOW_WIDTH,settings.WINDOW_HEIGHT))
     pygame.display.set_caption(settings.WINDOW_TITLE)
@@ -41,11 +43,12 @@ def main():
         for brick in bricks:
             brick.draw(screen)
         pygame.display.flip()
+        await asyncio.sleep(0)
     pygame.quit()
 
 
 if __name__ == "__main__":
-    main()
+    asyncio.run(main())
 
     
     
